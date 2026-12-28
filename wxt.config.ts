@@ -4,7 +4,7 @@ export default defineConfig({
   manifest: {
     name: '__MSG_extName__',
     short_name: 'ClipLens',
-    version: '0.1.2',
+    version: '0.1.3',
     default_locale: 'en',
     description: '__MSG_extDescription__',
     permissions: ['activeTab', 'contextMenus', 'offscreen', 'scripting', 'storage'],
