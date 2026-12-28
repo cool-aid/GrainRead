@@ -1,6 +1,9 @@
 {
+  "extName": {
+    "message": "ClipLens – 离线图片文字提取 & 隐私本地 OCR"
+  },
   "extDescription": {
-    "message": "按需为网页图片、暂停的视频和屏幕区域叠加可选取的文字层，OCR 完全在本机通过 WebGPU/WASM 运行。"
+    "message": "从网页图片、暂停视频和屏幕区域一键复制文字。100% 离线本地 OCR，无云端上传，保护隐私。"
   },
   "commandCaptureRegion": {
     "message": "使用 ClipLens 截取屏幕区域"

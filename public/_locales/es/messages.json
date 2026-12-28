@@ -1,6 +1,9 @@
 {
+  "extName": {
+    "message": "ClipLens – OCR offline de imágenes y extractor privado"
+  },
   "extDescription": {
-    "message": "Capa de texto en vivo para imágenes web, vídeos en pausa y regiones de pantalla, con OCR WebGPU/WASM en tu dispositivo."
+    "message": "Copia texto de imágenes, videos en pausa y regiones de pantalla. OCR 100% offline y privado en tu dispositivo."
   },
   "commandCaptureRegion": {
     "message": "Capturar una región de la pantalla con ClipLens"

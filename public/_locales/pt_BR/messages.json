@@ -1,6 +1,9 @@
 {
+  "extName": {
+    "message": "ClipLens – OCR offline de imagens e extrator privado"
+  },
   "extDescription": {
-    "message": "Camada de texto sob demanda para imagens da web, vídeos pausados e áreas da tela, com OCR WebGPU/WASM totalmente no seu dispositivo."
+    "message": "Copie texto de imagens, vídeos pausados e regiões da tela. OCR 100% offline e privado no dispositivo."
   },
   "commandCaptureRegion": {
     "message": "Capturar uma área da tela com o ClipLens"

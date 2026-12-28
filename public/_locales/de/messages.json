@@ -1,6 +1,9 @@
 {
+  "extName": {
+    "message": "ClipLens – Offline-Bild-OCR & privater Textextraktor"
+  },
   "extDescription": {
-    "message": "Live-Text-Ebene auf Abruf für Webbilder, pausierte Videos und Bildschirmbereiche – mit OCR (WebGPU/WASM) komplett auf deinem Gerät."
+    "message": "Text aus Bildern, pausierten Videos und Bildschirmbereichen kopieren. 100% Offline-OCR ohne Cloud-Upload."
   },
   "commandCaptureRegion": {
     "message": "Bildschirmbereich mit ClipLens aufnehmen"

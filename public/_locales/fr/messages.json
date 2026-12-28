@@ -1,6 +1,9 @@
 {
+  "extName": {
+    "message": "ClipLens – OCR d’images hors ligne & extracteur privé"
+  },
   "extDescription": {
-    "message": "Calque de texte à la demande sur les images web, vidéos en pause et zones d’écran, avec un OCR WebGPU/WASM entièrement local."
+    "message": "Copiez le texte d’images, vidéos en pause et zones d’écran. OCR 100% hors ligne et privé, sans cloud."
   },
   "commandCaptureRegion": {
     "message": "Capturer une zone de l’écran avec ClipLens"

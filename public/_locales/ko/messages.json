@@ -1,6 +1,9 @@
 {
+  "extName": {
+    "message": "ClipLens – 오프라인 이미지 텍스트 추출 & 비공개 OCR"
+  },
   "extDescription": {
-    "message": "웹페이지 이미지, 일시정지된 동영상, 화면 영역 위에 선택 가능한 텍스트 레이어를 표시합니다. OCR은 WebGPU/WASM으로 기기 안에서만 실행됩니다."
+    "message": "웹페이지 이미지, 일시정지 동영상, 화면 영역에서 텍스트 복사. 클라우드 업로드 없는 100% 오프라인 OCR."
   },
   "commandCaptureRegion": {
     "message": "ClipLens로 화면 영역 캡처"

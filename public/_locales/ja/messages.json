@@ -1,6 +1,9 @@
 {
+  "extName": {
+    "message": "ClipLens – オフライン画像文字抽出＆プライバシー重視OCR"
+  },
   "extDescription": {
-    "message": "Webページの画像、一時停止した動画、画面の任意の範囲に、選択できる文字レイヤーを表示します。OCRはWebGPU/WASMで完全にデバイス上で実行されます。"
+    "message": "Web画像・一時停止動画・画面領域からテキストをコピー。クラウド送信なしの100%オフラインOCR。"
   },
   "commandCaptureRegion": {
     "message": "ClipLensで画面の範囲をキャプチャ"

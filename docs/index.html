@@ -3,191 +3,404 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Privacy Policy — ClipLens</title>
+    <title>ClipLens — Offline Image OCR &amp; Private Text Extractor for Chrome</title>
+    <meta
+      name="description"
+      content="Copy text from webpage images, paused videos, and screen regions with 100% offline, on-device WebGPU/WASM OCR. No cloud uploads, no tracking, no <all_urls> permission."
+    />
+    <link rel="canonical" href="https://cool-aid.github.io/ClipLens/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ClipLens — Offline Image OCR &amp; Private Text Extractor" />
+    <meta
+      property="og:description"
+      content="Select and copy text from webpage images, paused videos, and screen regions using 100% on-device PP-OCRv5 OCR. Light-DOM output works seamlessly with TransMatrix."
+    />
+    <meta property="og:url" content="https://cool-aid.github.io/ClipLens/" />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/cool-aid/ClipLens/main/store/marquee-promo-tile-1400x560.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ClipLens — Offline Image OCR &amp; Private Text Extractor" />
+    <meta
+      name="twitter:description"
+      content="100% offline, privacy-first Chrome extension for extracting selectable text from images, paused videos, and screen regions."
+    />
+    <meta
+      name="twitter:image"
+      content="https://raw.githubusercontent.com/cool-aid/ClipLens/main/store/marquee-promo-tile-1400x560.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "ClipLens – Offline Image OCR & Private Text Extractor",
+        "alternateName": "ClipLens",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Google Chrome, Microsoft Edge, Chromium",
+        "url": "https://cool-aid.github.io/ClipLens/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/cliplens/eainlaeccbdcdpnblbopmchflbmpmejh",
+        "softwareVersion": "0.1.2",
+        "description": "On-demand Live Text overlay Chrome extension that extracts selectable text from webpage images, paused video frames, and screen regions using 100% offline on-device WebGPU/WASM OCR (PP-OCRv5).",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "100% on-device offline OCR via ONNX Runtime Web (WebGPU with WASM fallback)",
+          "Works on webpage images, paused video frames, and marquee screen regions (Alt+Shift+X)",
+          "Light-DOM selectable text layer compatible with native copy and translation extensions like TransMatrix",
+          "Minimal permissions: activeTab, contextMenus, offscreen, scripting, storage (no <all_urls>)",
+          "Bundled English, Chinese (Simplified & Traditional), and Japanese PP-OCRv5 models",
+          "Optional offline language packs: Korean, European Latin, Cyrillic, Arabic (RTL), Devanagari, Thai, and Greek",
+          "Layout-aware overlay with rotated text quads, vertical CJK, and object-fit alignment"
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does ClipLens upload images or text to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ClipLens runs 100% locally on your device using bundled PP-OCRv5 models and ONNX Runtime Web (WebGPU with automatic WASM fallback). There is no cloud upload, analytics, or tracking."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can ClipLens extract text from paused videos and screen regions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Right-click any image or paused HTML5 video and choose Select Text with ClipLens, or press Alt+Shift+X (Option+Shift+X on macOS) to drag a marquee over any visible screen region."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which languages does ClipLens support offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "English/Latin, Simplified Chinese, Traditional Chinese, and Japanese are bundled offline by default. Optional on-demand packs add Korean, European Latin, Cyrillic, Arabic (RTL), Devanagari, Thai, and Greek."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ClipLens work with translation extensions like TransMatrix?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Because ClipLens renders its transparent selectable text layer directly in the page's light DOM rather than inside a closed Shadow Root, you can drag-select recognized text and translate it immediately with TransMatrix or any selection-based extension."
+            }
+          }
+        ]
+      }
+    </script>
     <style>
       :root {
         color-scheme: light dark;
         --bg: #ffffff;
-        --fg: #1f2328;
-        --muted: #59636e;
-        --border: #d1d9e0;
+        --fg: #18181b;
+        --muted: #52525b;
+        --border: #e4e4e7;
+        --surface: #f4f4f5;
         --accent: #0969da;
-        --code-bg: #f6f8fa;
+        --accent-fg: #ffffff;
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --bg: #0d1117;
           --fg: #e6edf3;
           --muted: #9198a1;
-          --border: #3d444d;
+          --border: #30363d;
+          --surface: #161b22;
           --accent: #4493f8;
-          --code-bg: #161b22;
+          --accent-fg: #0d1117;
         }
+      }
+      * {
+        box-sizing: border-box;
       }
       body {
         margin: 0;
         padding: 40px 20px 64px;
         background: var(--bg);
         color: var(--fg);
-        font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       }
       main {
-        max-width: 720px;
+        max-width: 820px;
         margin: 0 auto;
       }
+      header {
+        margin-bottom: 2.5rem;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--surface);
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        margin-bottom: 0.85rem;
+      }
       h1 {
-        font-size: 2rem;
-        line-height: 1.25;
-        margin: 0 0 0.5rem;
-        padding-bottom: 0.6rem;
-        border-bottom: 1px solid var(--border);
+        font-size: clamp(1.9rem, 4vw, 2.6rem);
+        line-height: 1.15;
+        margin: 0 0 0.85rem;
+        letter-spacing: -0.02em;
+      }
+      .lead {
+        font-size: 1.12rem;
+        color: var(--muted);
+        margin: 0 0 1.4rem;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.65rem 1.2rem;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        color: var(--fg);
+      }
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-fg);
+      }
+      .btn:hover {
+        opacity: 0.9;
+      }
+      section {
+        margin: 2.4rem 0;
       }
       h2 {
-        font-size: 1.25rem;
-        margin: 2rem 0 0.6rem;
+        font-size: 1.4rem;
+        margin: 0 0 0.8rem;
+        padding-bottom: 0.45rem;
+        border-bottom: 1px solid var(--border);
       }
-      p, ul {
-        margin: 0.6rem 0;
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 1rem;
       }
-      ul {
-        padding-left: 1.4rem;
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 1rem 1.1rem;
       }
-      li {
-        margin: 0.35rem 0;
+      .card h3 {
+        margin: 0 0 0.35rem;
+        font-size: 1.02rem;
       }
-      code {
-        font: 0.9em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        background: var(--code-bg);
-        padding: 0.15em 0.4em;
-        border-radius: 5px;
+      .card p {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+      th, td {
+        text-align: left;
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        background: var(--surface);
+      }
+      details {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.65rem;
+      }
+      summary {
+        font-weight: 600;
+        cursor: pointer;
+      }
+      details p {
+        margin: 0.55rem 0 0;
+        color: var(--muted);
       }
       a {
         color: var(--accent);
-        text-decoration: none;
       }
-      a:hover {
-        text-decoration: underline;
+      code {
+        font: 0.9em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        background: var(--surface);
+        padding: 0.12em 0.35em;
+        border-radius: 4px;
       }
-      .updated {
+      footer {
+        margin-top: 3rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.92rem;
         color: var(--muted);
-        margin-top: 0.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
       }
     </style>
   </head>
   <body>
     <main>
-      <h1>Privacy Policy for ClipLens</h1>
-      <p class="updated"><strong>Last updated:</strong> December 22, 2026</p>
-
-      <p>
-        <strong>ClipLens</strong> is a privacy-first browser extension that adds an on-demand
-        Live Text overlay to webpage images, paused video frames, and user-selected screen regions
-        using on-device optical character recognition (OCR).
-      </p>
-
-      <h2>1. Data Collection</h2>
-      <p>
-        ClipLens does <strong>not</strong> collect, sell, transmit, or store personal data on any
-        developer-operated server. It contains no analytics, telemetry, tracking scripts, or
-        advertisements.
-      </p>
-
-      <h2>2. How Webpage Content Is Processed</h2>
-      <p>
-        When you explicitly trigger ClipLens (via the context menu, toolbar popup, or keyboard
-        shortcut):
-      </p>
-      <ul>
-        <li>
-          <strong>Images and paused video frames</strong> are read locally or captured via the
-          browser's <code>activeTab</code> / <code>captureVisibleTab</code> API.
-        </li>
-        <li>
-          <strong>Screen-region captures</strong> crop only the visible region you select.
-        </li>
-        <li>
-          All OCR inference runs <strong>100% locally on your device</strong> inside the
-          extension's offscreen document using bundled ONNX Runtime Web (WebGPU/WASM) and PP-OCRv5
-          models.
-        </li>
-        <li>
-          Captured image data and recognized text are processed strictly in memory to display the
-          selectable overlay and are <strong>never uploaded or transmitted</strong> off your
-          device.
-        </li>
-      </ul>
-
-      <h2>3. Local Storage</h2>
-      <p>
-        ClipLens stores only minimal settings and optional offline resources on your device:
-      </p>
-      <ul>
-        <li>
-          <strong>UI language preference</strong> in browser extension storage
-          (<code>storage</code> API).
-        </li>
-        <li>
-          <strong>Optional Korean OCR language pack</strong> (when installed by you) in the
-          extension's local <code>IndexedDB</code> (<code>cliplens-models</code>).
-        </li>
-      </ul>
-
-      <h2>4. Optional Network Requests &amp; Third Parties</h2>
-      <p>By default, ClipLens makes <strong>no external network requests</strong>.</p>
-      <p>
-        If you choose to install the optional <strong>Korean</strong> OCR language pack in the
-        popup:
-      </p>
-      <ul>
-        <li>
-          ClipLens downloads only static model files (<code>rec.onnx</code> and
-          <code>dict.txt</code>) over <strong>HTTPS (TLS)</strong> from Hugging Face.
-        </li>
-        <li>
-          No webpage content, images, recognized text, or personal identifiers are sent with this
-          request.
-        </li>
-        <li>
-          Hugging Face's own privacy policy applies to the HTTPS download request itself.
-        </li>
-      </ul>
-
-      <h2>5. Security</h2>
-      <ul>
-        <li>All OCR processing is isolated locally on your device.</li>
-        <li>
-          The extension enforces a strict Content Security Policy
-          (<code>script-src 'self' 'wasm-unsafe-eval'; object-src 'self';</code>) and does not
-          execute remotely hosted code.
-        </li>
-        <li>Any optional model download is enforced over HTTPS (TLS).</li>
-      </ul>
-
-      <h2>6. User Controls &amp; Data Deletion</h2>
-      <ul>
-        <li>
-          You can remove the optional Korean OCR model at any time by clicking
-          <strong>Remove</strong> in the ClipLens popup.
-        </li>
-        <li>Uninstalling ClipLens removes all locally stored preferences and model files.</li>
-      </ul>
-
-      <h2>7. Changes to This Policy</h2>
-      <p>
-        Updates to this privacy policy will be reflected in this document with an updated "Last
-        updated" date.
-      </p>
-
-      <h2>8. Contact</h2>
-      <p>If you have questions about this privacy policy, please contact the developer at:</p>
-      <ul>
-        <li>
-          <strong>Issues / Repository:</strong>
-          <a href="https://github.com/cool-aid/ClipLens/issues"
-            >https://github.com/cool-aid/ClipLens/issues</a
+      <header>
+        <span class="eyebrow">100% Offline &middot; On-Device OCR &middot; No &lt;all_urls&gt;</span>
+        <h1>ClipLens — Copy Text From Images, Paused Videos &amp; Screen Regions</h1>
+        <p class="lead">
+          Privacy-first Chrome Manifest V3 extension that runs PP-OCRv5 directly on your device via
+          WebGPU/WASM and mounts a selectable light-DOM text layer over images and video frames.
+        </p>
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://chromewebstore.google.com/detail/cliplens/eainlaeccbdcdpnblbopmchflbmpmejh"
+            >Add to Chrome (Free)</a
           >
-        </li>
-      </ul>
+          <a class="btn" href="https://github.com/cool-aid/ClipLens">View on GitHub</a>
+          <a class="btn" href="https://cool-aid.github.io/ClipLens/privacy.html">Privacy Policy</a>
+        </div>
+      </header>
+
+      <section>
+        <h2>Why Choose ClipLens</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>100% On-Device &amp; Offline</h3>
+            <p>
+              Runs PP-OCRv5 via ONNX Runtime Web (WebGPU with automatic WASM fallback). Zero cloud
+              uploads, accounts, or API keys.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Images, Videos &amp; Regions</h3>
+            <p>
+              Right-click any image or paused <code>&lt;video&gt;</code> frame, or press
+              <code>Alt+Shift+X</code> (<code>Option+Shift+X</code> on macOS) for marquee capture.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Minimal Permissions</h3>
+            <p>
+              Requests only <code>activeTab</code>, <code>contextMenus</code>,
+              <code>offscreen</code>, <code>scripting</code>, and <code>storage</code> — no
+              <code>&lt;all_urls&gt;</code>.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Light-DOM Interop</h3>
+            <p>
+              Text renders in the page's light DOM so native copy (<code>Ctrl/Cmd+C</code>) and
+              extensions like TransMatrix work seamlessly on top.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Quick Comparison</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>ClipLens</th>
+              <th>Typical Cloud OCR Extensions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Processing location</td>
+              <td>100% on-device (WebGPU / WASM)</td>
+              <td>External API / cloud server</td>
+            </tr>
+            <tr>
+              <td>Host permission</td>
+              <td>No <code>&lt;all_urls&gt;</code> required</td>
+              <td>Often requires broad host access</td>
+            </tr>
+            <tr>
+              <td>Paused video &amp; region capture</td>
+              <td>Built-in (<code>Alt+Shift+X</code>)</td>
+              <td>Varies / often screenshot-only</td>
+            </tr>
+            <tr>
+              <td>Works with selection translators</td>
+              <td>Yes (native light-DOM layer)</td>
+              <td>Often isolated in modal or iframe</td>
+            </tr>
+            <tr>
+              <td>Bundled offline scripts</td>
+              <td>EN, ZH (Hans/Hant), JA + 7 optional packs</td>
+              <td>Requires internet connection</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Works Seamlessly With TransMatrix</h2>
+        <p>
+          Pair ClipLens with
+          <a href="https://cool-aid.github.io/TransMatrixV2/">TransMatrix</a>
+          (<a
+            href="https://chromewebstore.google.com/detail/transmatrix-%E2%80%93-on-device-m/acdgfonpcgbejllbhpbgccgfiachfddb"
+            >Chrome Web Store</a
+          >) to select text inside images, slides, manga, or paused videos and translate it
+          offline into up to 3 languages at once with Chrome Built-in AI or LM Studio/Ollama.
+        </p>
+      </section>
+
+      <section>
+        <h2>FAQ</h2>
+        <details>
+          <summary>Does ClipLens upload images or text to any server?</summary>
+          <p>
+            No. All OCR runs locally on your device inside the extension's offscreen document using
+            bundled PP-OCRv5 models. There are no analytics, telemetry, or cloud uploads.
+          </p>
+        </details>
+        <details>
+          <summary>Which languages are supported offline?</summary>
+          <p>
+            English/Latin, Simplified Chinese, Traditional Chinese, and Japanese are bundled by
+            default. Optional on-demand packs (cached in IndexedDB) add Korean, European Latin,
+            Cyrillic, Arabic (RTL), Devanagari, Thai, and Greek.
+          </p>
+        </details>
+        <details>
+          <summary>Does ClipLens work on Microsoft Edge and other Chromium browsers?</summary>
+          <p>
+            Yes. You can install directly from the Chrome Web Store on both Google Chrome and
+            Microsoft Edge, or load unpacked builds from GitHub Releases.
+          </p>
+        </details>
+      </section>
+
+      <footer>
+        <span>ClipLens &middot; PolyForm Noncommercial License 1.0.0</span>
+        <span>
+          <a href="https://cool-aid.github.io/ClipLens/privacy.html">Privacy Policy</a> &middot;
+          <a href="https://cool-aid.github.io/ClipLens/llms.txt">llms.txt</a> &middot;
+          <a href="https://github.com/cool-aid/ClipLens/releases">Releases</a>
+        </span>
+      </footer>
     </main>
   </body>
 </html>

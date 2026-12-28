@@ -1,6 +1,10 @@
 {
+  "extName": {
+    "message": "ClipLens – Offline Image OCR & Private Text Extractor",
+    "description": "Extension name shown in the Chrome Web Store and chrome://extensions (max 75 characters)."
+  },
   "extDescription": {
-    "message": "On-demand Live Text overlay for webpage images, paused videos, and screen regions using fully on-device WebGPU/WASM OCR.",
+    "message": "Copy text from webpage images, paused videos & screen regions. 100% offline, private on-device OCR with no cloud uploads.",
     "description": "Extension description shown in the Chrome Web Store and chrome://extensions (max 132 characters)."
   },
   "commandCaptureRegion": {
