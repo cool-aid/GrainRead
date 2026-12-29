@@ -8,7 +8,7 @@ Because the text layer lives directly in the light DOM (rather than inside a Sha
 
 ## Demo
 
-https://github.com/user-attachments/assets/18a0cdbb-f17c-45e5-967a-f1e8fc1601e4
+https://github.com/user-attachments/assets/1b70f10d-b63b-4951-b11f-a34407112702
 
 ## Install
 
