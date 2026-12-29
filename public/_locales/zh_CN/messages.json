@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "ClipLens – 离线图片文字提取 & 隐私本地 OCR"
+    "message": "GrainRead – 离线图片文字提取 & 隐私本地 OCR"
   },
   "extDescription": {
     "message": "从网页图片、暂停视频和屏幕区域一键复制文字。100% 离线本地 OCR，无云端上传，保护隐私。"
   },
   "commandCaptureRegion": {
-    "message": "使用 ClipLens 截取屏幕区域"
+    "message": "使用 GrainRead 截取屏幕区域"
   },
   "contextMenuSelectText": {
-    "message": "使用 ClipLens 选取文字"
+    "message": "使用 GrainRead 选取文字"
   },
   "popupSubtitle": {
     "message": "本地 OCR"
@@ -192,7 +192,7 @@
     "message": "选择全部文字"
   },
   "overlayCloseAria": {
-    "message": "关闭 ClipLens 叠加层"
+    "message": "关闭 GrainRead 叠加层"
   },
   "overlayCloseTitle": {
     "message": "关闭（Esc）"

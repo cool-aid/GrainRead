@@ -1,10 +1,10 @@
-# ClipLens
+# GrainRead
 
 English | [简体中文](README.zh-CN.md)
 
-**ClipLens** is a standalone, privacy-first Chrome Manifest V3 extension that adds an on-demand Live Text overlay to webpage images, paused video frames, and screen regions. Right-click an image or video and choose **Select Text with ClipLens**—or press `Alt+Shift+X` (`Option+Shift+X` on macOS) / click **Capture Region** in the popup—to run 100% on-device OCR (WebGPU with automatic WASM fallback) inside an offscreen document and mount a transparent, selectable text layer in the page's light DOM.
+**GrainRead** is a standalone, privacy-first Chrome Manifest V3 extension that adds an on-demand Live Text overlay to webpage images, paused video frames, and screen regions. Right-click an image or video and choose **Select Text with GrainRead**—or press `Alt+Shift+X` (`Option+Shift+X` on macOS) / click **Capture Region** in the popup—to run 100% on-device OCR (WebGPU with automatic WASM fallback) inside an offscreen document and mount a transparent, selectable text layer in the page's light DOM.
 
-Because the text layer lives directly in the light DOM (rather than inside a Shadow Root), native drag-selection, standard copy shortcuts (`Ctrl/Cmd+C`), and other selection-based browser extensions work seamlessly alongside ClipLens without any special integration.
+Because the text layer lives directly in the light DOM (rather than inside a Shadow Root), native drag-selection, standard copy shortcuts (`Ctrl/Cmd+C`), and other selection-based browser extensions work seamlessly alongside GrainRead without any special integration.
 
 ## Demo
 
@@ -14,13 +14,13 @@ https://github.com/user-attachments/assets/18a0cdbb-f17c-45e5-967a-f1e8fc1601e4
 
 ### Chrome Web Store (Recommended)
 
-Install directly from the [Chrome Web Store](https://chromewebstore.google.com/detail/cliplens/eainlaeccbdcdpnblbopmchflbmpmejh) (works on Google Chrome and Microsoft Edge).
+Install directly from the [Chrome Web Store](https://chromewebstore.google.com/detail/grainread/eainlaeccbdcdpnblbopmchflbmpmejh) (works on Google Chrome and Microsoft Edge).
 
 ### GitHub Releases (Manual)
 
-For ready-to-use builds, download the latest stable version from [GitHub Releases](https://github.com/cool-aid/ClipLens/releases):
+For ready-to-use builds, download the latest stable version from [GitHub Releases](https://github.com/cool-aid/GrainRead/releases):
 
-1. Download the `ClipLens-v*.zip` asset from the latest release and unzip it.
+1. Download the `GrainRead-v*.zip` asset from the latest release and unzip it.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge) and enable **Developer mode**.
 3. Click **Load unpacked** and select the unzipped folder (which contains `manifest.json`).
 
@@ -76,7 +76,7 @@ npm run build
 
 1. Open `chrome://extensions` in Chrome and enable **Developer mode**.
 2. Click **Load unpacked** and select `.output/chrome-mv3`.
-3. Navigate to any webpage, right-click an image or video and choose **Select Text with ClipLens**—or press `Alt+Shift+X` (`Option+Shift+X` on macOS) to capture a screen region.
+3. Navigate to any webpage, right-click an image or video and choose **Select Text with GrainRead**—or press `Alt+Shift+X` (`Option+Shift+X` on macOS) to capture a screen region.
 
 ### Development & Testing
 
@@ -134,16 +134,16 @@ Managed from the toolbar popup and fetched from [`monkt/paddleocr-onnx`](https:/
 
 ## Works Seamlessly With TransMatrix
 
-Because ClipLens mounts its OCR text layer directly in the page's light DOM, you can select recognized text from images, paused videos, or screen captures and immediately translate it with [**TransMatrix**](https://chromewebstore.google.com/detail/transmatrix-%E2%80%93-on-device-m/acdgfonpcgbejllbhpbgccgfiachfddb) ([GitHub](https://github.com/cool-aid/TransMatrixV2))—an on-device multi-language translator with Chrome Built-in AI, LM Studio/Ollama local mode, grammar explanations, furigana/pinyin annotations, and offline read aloud.
+Because GrainRead mounts its OCR text layer directly in the page's light DOM, you can select recognized text from images, paused videos, or screen captures and immediately translate it with [**TransMatrix**](https://chromewebstore.google.com/detail/transmatrix-%E2%80%93-on-device-m/acdgfonpcgbejllbhpbgccgfiachfddb) ([GitHub](https://github.com/cool-aid/TransMatrixV2))—an on-device multi-language translator with Chrome Built-in AI, LM Studio/Ollama local mode, grammar explanations, furigana/pinyin annotations, and offline read aloud.
 
 ## Documentation & Privacy
 
-- [Landing Page](https://cool-aid.github.io/ClipLens/)
-- [Privacy Policy](https://cool-aid.github.io/ClipLens/privacy.html)
+- [Landing Page](https://cool-aid.github.io/GrainRead/)
+- [Privacy Policy](https://cool-aid.github.io/GrainRead/privacy.html)
 
 ## Licensing & Attribution
 
-- **ClipLens Source Code**: Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE) — free for personal and noncommercial use; commercial use is not permitted without separate permission.
+- **GrainRead Source Code**: Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE) — free for personal and noncommercial use; commercial use is not permitted without separate permission.
 - **PaddleOCR / PP-OCRv5 Models**: Developed by the [PaddlePaddle Team](https://github.com/PaddlePaddle/PaddleOCR) and released under the **Apache License 2.0**.
 - **RapidOCR ONNX Conversions**: Converted and distributed by [RapidAI/RapidOCR](https://github.com/RapidAI/RapidOCR) under the **Apache License 2.0**.
 - **ONNX Runtime Web**: Developed by Microsoft ([onnxruntime](https://github.com/microsoft/onnxruntime)) and released under the **MIT License**.

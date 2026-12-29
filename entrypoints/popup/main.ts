@@ -21,7 +21,7 @@ import {
   OPTIONAL_LANGUAGE_PACKS,
   type PackMeta,
 } from '../../lib/ocr/model-store';
-import type { ClipLensMessage } from '../../lib/protocol';
+import type { GrainReadMessage } from '../../lib/protocol';
 import type { EngineStatus, InferenceBackend, OptionalOcrLanguagePack } from '../../lib/types';
 
 interface PackLabelKeys {
@@ -340,7 +340,7 @@ export function applyTranslations(): void {
 }
 
 async function notifyPacksChanged(): Promise<void> {
-  const res = (await chrome.runtime.sendMessage({ type: 'CLIPLENS_SYNC_OCR_PACKS' } satisfies ClipLensMessage)) as
+  const res = (await chrome.runtime.sendMessage({ type: 'GRAINREAD_SYNC_OCR_PACKS' } satisfies GrainReadMessage)) as
     | EngineStatus
     | undefined;
   if (res && typeof res === 'object' && 'modelStatus' in res) renderEngineStatus(res);
@@ -356,7 +356,7 @@ export async function refreshPackState(): Promise<void> {
 
 export async function refreshStatus(): Promise<void> {
   try {
-    const res = (await chrome.runtime.sendMessage({ type: 'CLIPLENS_GET_ENGINE_STATUS' } satisfies ClipLensMessage)) as
+    const res = (await chrome.runtime.sendMessage({ type: 'GRAINREAD_GET_ENGINE_STATUS' } satisfies GrainReadMessage)) as
       | EngineStatus
       | undefined;
     renderEngineStatus(
@@ -431,7 +431,7 @@ if (typeof document !== 'undefined') {
 
     $('capture-region-btn')?.addEventListener('click', () => {
       void chrome.runtime
-        .sendMessage({ type: 'CLIPLENS_POPUP_START_ROI' } satisfies ClipLensMessage)
+        .sendMessage({ type: 'GRAINREAD_POPUP_START_ROI' } satisfies GrainReadMessage)
         .catch(() => {})
         .finally(() => window.close());
     });

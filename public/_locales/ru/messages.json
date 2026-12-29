@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "ClipLens – Офлайн OCR изображений и извлечение текста"
+    "message": "GrainRead – Офлайн OCR изображений и извлечение текста"
   },
   "extDescription": {
     "message": "Копируйте текст с изображений, видео на паузе и областей экрана. 100% офлайн OCR без отправки в облако."
   },
   "commandCaptureRegion": {
-    "message": "Захватить область экрана с помощью ClipLens"
+    "message": "Захватить область экрана с помощью GrainRead"
   },
   "contextMenuSelectText": {
-    "message": "Выделить текст с помощью ClipLens"
+    "message": "Выделить текст с помощью GrainRead"
   },
   "popupSubtitle": {
     "message": "OCR на устройстве"
@@ -192,7 +192,7 @@
     "message": "Выделить весь текст"
   },
   "overlayCloseAria": {
-    "message": "Закрыть слой ClipLens"
+    "message": "Закрыть слой GrainRead"
   },
   "overlayCloseTitle": {
     "message": "Закрыть (Esc)"

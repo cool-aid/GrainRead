@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "ClipLens – OCR d’images hors ligne & extracteur privé"
+    "message": "GrainRead – OCR d’images hors ligne & extracteur privé"
   },
   "extDescription": {
     "message": "Copiez le texte d’images, vidéos en pause et zones d’écran. OCR 100% hors ligne et privé, sans cloud."
   },
   "commandCaptureRegion": {
-    "message": "Capturer une zone de l’écran avec ClipLens"
+    "message": "Capturer une zone de l’écran avec GrainRead"
   },
   "contextMenuSelectText": {
-    "message": "Sélectionner le texte avec ClipLens"
+    "message": "Sélectionner le texte avec GrainRead"
   },
   "popupSubtitle": {
     "message": "OCR sur l’appareil"
@@ -192,7 +192,7 @@
     "message": "Sélectionner tout le texte"
   },
   "overlayCloseAria": {
-    "message": "Fermer la couche ClipLens"
+    "message": "Fermer la couche GrainRead"
   },
   "overlayCloseTitle": {
     "message": "Fermer (Échap)"

@@ -3,7 +3,7 @@ import { defineConfig } from 'wxt';
 export default defineConfig({
   manifest: {
     name: '__MSG_extName__',
-    short_name: 'ClipLens',
+    short_name: 'GrainRead',
     version: '0.1.3',
     default_locale: 'en',
     description: '__MSG_extDescription__',

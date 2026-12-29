@@ -3,7 +3,7 @@ import { initUiLanguage, t } from '../lib/i18n';
 import {
   CAPTURE_REGION_COMMAND,
   CONTEXT_MENU_ID,
-  type ClipLensMessage,
+  type GrainReadMessage,
   type OffscreenOcrResponse,
 } from '../lib/protocol';
 import type { EngineStatus } from '../lib/types';
@@ -57,7 +57,7 @@ export default defineBackground(() => {
 
   async function sendToTab(
     tabId: number,
-    message: ClipLensMessage,
+    message: GrainReadMessage,
     frameId?: number,
     injectOnFail = false,
   ): Promise<void> {
@@ -76,7 +76,7 @@ export default defineBackground(() => {
         });
         await send();
       } catch (err) {
-        console.warn('[ClipLens] Could not deliver message to page:', err);
+        console.warn('[GrainRead] Could not deliver message to page:', err);
       }
     }
   }
@@ -84,7 +84,7 @@ export default defineBackground(() => {
   async function forwardToOffscreen(
     tabId: number,
     frameId: number | undefined,
-    msg: Extract<ClipLensMessage, { type: 'CLIPLENS_OFFSCREEN_RUN_OCR' }>,
+    msg: Extract<GrainReadMessage, { type: 'GRAINREAD_OFFSCREEN_RUN_OCR' }>,
   ): Promise<void> {
     try {
       await ensureOffscreen();
@@ -92,14 +92,14 @@ export default defineBackground(() => {
       await sendToTab(
         tabId,
         res?.ok && res.result
-          ? { type: 'CLIPLENS_ANALYSIS_RESULT', requestId: msg.requestId, ok: true, acquisitionPath: msg.acquisitionPath, result: res.result }
-          : { type: 'CLIPLENS_ANALYSIS_RESULT', requestId: msg.requestId, ok: false, error: res?.error || t('errOcrNoResult') },
+          ? { type: 'GRAINREAD_ANALYSIS_RESULT', requestId: msg.requestId, ok: true, acquisitionPath: msg.acquisitionPath, result: res.result }
+          : { type: 'GRAINREAD_ANALYSIS_RESULT', requestId: msg.requestId, ok: false, error: res?.error || t('errOcrNoResult') },
         frameId,
       );
     } catch (err) {
       await sendToTab(
         tabId,
-        { type: 'CLIPLENS_ANALYSIS_RESULT', requestId: msg.requestId, ok: false, error: err instanceof Error ? err.message : t('errOcrRunFailed') },
+        { type: 'GRAINREAD_ANALYSIS_RESULT', requestId: msg.requestId, ok: false, error: err instanceof Error ? err.message : t('errOcrRunFailed') },
         frameId,
       );
     }
@@ -126,17 +126,17 @@ export default defineBackground(() => {
   async function startRoiCapture(explicitTabId?: number): Promise<void> {
     const tabId = await resolveRoiTabId(explicitTabId);
     if (tabId !== undefined) {
-      await sendToTab(tabId, { type: 'CLIPLENS_TOGGLE_ROI_MARQUEE', requestId: nextRequestId++ }, 0, true);
+      await sendToTab(tabId, { type: 'GRAINREAD_TOGGLE_ROI_MARQUEE', requestId: nextRequestId++ }, 0, true);
     }
   }
 
   async function queryOffscreenStatus(
-    type: 'CLIPLENS_OFFSCREEN_GET_STATUS' | 'CLIPLENS_OFFSCREEN_SYNC_PACKS',
+    type: 'GRAINREAD_OFFSCREEN_GET_STATUS' | 'GRAINREAD_OFFSCREEN_SYNC_PACKS',
     errKey: 'errStatusQueryFailed' | 'errPackSyncFailed',
   ): Promise<EngineStatus> {
     try {
       if (!(await hasOffscreen())) return { ...IDLE_STATUS };
-      const res = (await chrome.runtime.sendMessage({ type } satisfies ClipLensMessage)) as
+      const res = (await chrome.runtime.sendMessage({ type } satisfies GrainReadMessage)) as
         | EngineStatus
         | OffscreenOcrResponse
         | undefined;
@@ -159,7 +159,7 @@ export default defineBackground(() => {
     const mediaType = info.mediaType === 'image' || info.mediaType === 'video' ? info.mediaType : undefined;
     void sendToTab(
       tab.id,
-      { type: 'CLIPLENS_START_ANALYSIS', requestId: nextRequestId++, srcUrl: info.srcUrl, mediaType },
+      { type: 'GRAINREAD_START_ANALYSIS', requestId: nextRequestId++, srcUrl: info.srcUrl, mediaType },
       frameId,
       true,
     );
@@ -171,17 +171,17 @@ export default defineBackground(() => {
 
   chrome.runtime.onMessage.addListener((raw: unknown, sender, sendResponse) => {
     if (!raw || typeof raw !== 'object') return false;
-    const msg = raw as ClipLensMessage;
+    const msg = raw as GrainReadMessage;
 
-    if (msg.type === 'CLIPLENS_POPUP_START_ROI') {
+    if (msg.type === 'GRAINREAD_POPUP_START_ROI') {
       void startRoiCapture().finally(() => sendResponse({ ok: true }));
       return true;
     }
 
-    if (msg.type === 'CLIPLENS_ACQUIRED_DIRECT') {
+    if (msg.type === 'GRAINREAD_ACQUIRED_DIRECT') {
       if (sender.tab?.id !== undefined) {
         void forwardToOffscreen(sender.tab.id, sender.frameId, {
-          type: 'CLIPLENS_OFFSCREEN_RUN_OCR',
+          type: 'GRAINREAD_OFFSCREEN_RUN_OCR',
           requestId: msg.requestId,
           imageDataUrl: msg.dataUrl,
           acquisitionPath: 'direct-full-res',
@@ -192,7 +192,7 @@ export default defineBackground(() => {
       return false;
     }
 
-    if (msg.type === 'CLIPLENS_REQUEST_TAB_CAPTURE') {
+    if (msg.type === 'GRAINREAD_REQUEST_TAB_CAPTURE') {
       const tabId = sender.tab?.id, windowId = sender.tab?.windowId;
       if (tabId === undefined || windowId === undefined) {
         sendResponse({ ok: false, error: t('errMissingTabContext') });
@@ -203,7 +203,7 @@ export default defineBackground(() => {
           const dataUrl = await chrome.tabs.captureVisibleTab(windowId, { format: 'png' });
           sendResponse({ ok: true });
           void forwardToOffscreen(tabId, sender.frameId, {
-            type: 'CLIPLENS_OFFSCREEN_RUN_OCR',
+            type: 'GRAINREAD_OFFSCREEN_RUN_OCR',
             requestId: msg.requestId,
             imageDataUrl: dataUrl,
             acquisitionPath: 'visible-tab-crop',
@@ -214,19 +214,19 @@ export default defineBackground(() => {
         } catch (err) {
           const error = err instanceof Error ? err.message : t('errCaptureFailed');
           sendResponse({ ok: false, error });
-          await sendToTab(tabId, { type: 'CLIPLENS_ANALYSIS_RESULT', requestId: msg.requestId, ok: false, error }, sender.frameId);
+          await sendToTab(tabId, { type: 'GRAINREAD_ANALYSIS_RESULT', requestId: msg.requestId, ok: false, error }, sender.frameId);
         }
       })();
       return true;
     }
 
-    if (msg.type === 'CLIPLENS_GET_ENGINE_STATUS') {
-      void queryOffscreenStatus('CLIPLENS_OFFSCREEN_GET_STATUS', 'errStatusQueryFailed').then(sendResponse);
+    if (msg.type === 'GRAINREAD_GET_ENGINE_STATUS') {
+      void queryOffscreenStatus('GRAINREAD_OFFSCREEN_GET_STATUS', 'errStatusQueryFailed').then(sendResponse);
       return true;
     }
 
-    if (msg.type === 'CLIPLENS_SYNC_OCR_PACKS') {
-      void queryOffscreenStatus('CLIPLENS_OFFSCREEN_SYNC_PACKS', 'errPackSyncFailed').then(sendResponse);
+    if (msg.type === 'GRAINREAD_SYNC_OCR_PACKS') {
+      void queryOffscreenStatus('GRAINREAD_OFFSCREEN_SYNC_PACKS', 'errPackSyncFailed').then(sendResponse);
       return true;
     }
 

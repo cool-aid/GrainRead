@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cool-aid.github.io/ClipLens/sitemap.xml
+Sitemap: https://cool-aid.github.io/GrainRead/sitemap.xml

@@ -75,7 +75,7 @@ export interface DownloadProgress {
   stage: 'model' | 'dict' | 'saving';
 }
 
-const DB_NAME = 'cliplens-models';
+const DB_NAME = 'grainread-models';
 const PACKS_STORE = 'packs';
 
 async function withPackStore<T>(

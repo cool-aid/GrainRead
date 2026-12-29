@@ -110,7 +110,7 @@ export class OverlayController {
   private readonly onLinkClickGuard = (e: MouseEvent): void => {
     if (e.target instanceof Node && this.rootEl?.contains(e.target)) {
       const el = e.target instanceof Element ? e.target : e.target.parentElement;
-      if (!el?.closest('.cliplens-controls')) e.preventDefault();
+      if (!el?.closest('.grainread-controls')) e.preventDefault();
     }
   };
 
@@ -179,8 +179,8 @@ export class OverlayController {
 
   setHiddenForCapture(hidden: boolean): void {
     if (!this.rootEl) return;
-    if (hidden) this.rootEl.setAttribute('data-cliplens-capture-hidden', 'true');
-    else this.rootEl.removeAttribute('data-cliplens-capture-hidden');
+    if (hidden) this.rootEl.setAttribute('data-grainread-capture-hidden', 'true');
+    else this.rootEl.removeAttribute('data-grainread-capture-hidden');
     this.rootEl.style.visibility = hidden ? 'hidden' : '';
     this.rootEl.style.pointerEvents = hidden ? 'none' : '';
   }
@@ -236,7 +236,7 @@ export class OverlayController {
 
     const lines = collectOrderedLines(result);
     if (lines.length === 0) {
-      this.rootEl.setAttribute('data-cliplens-state', 'empty');
+      this.rootEl.setAttribute('data-grainread-state', 'empty');
       if (this.selectAllBtn) this.selectAllBtn.hidden = true;
       this.setStatus(t('overlayNoText'), 'info', 'overlayNoText');
       this.scheduleAutoDismiss();
@@ -246,12 +246,12 @@ export class OverlayController {
 
     this.statusEl?.remove();
     this.statusEl = this.statusLabelEl = this.statusMessageKey = null;
-    this.rootEl.setAttribute('data-cliplens-state', 'ready');
+    this.rootEl.setAttribute('data-grainread-state', 'ready');
 
     const frag = document.createDocumentFragment();
     for (const line of lines) {
       const span = document.createElement('span');
-      span.className = 'cliplens-line';
+      span.className = 'grainread-line';
       span.textContent = line.text;
       span.dataset.orientation = line.orientation;
       frag.appendChild(span);
@@ -279,7 +279,7 @@ export class OverlayController {
     if (requestId !== this.activeRequestId || !this.rootEl) return;
     this.clearNoticeTimer();
     if (this.selectAllBtn) this.selectAllBtn.hidden = true;
-    this.rootEl.setAttribute('data-cliplens-state', variant === 'error' ? 'error' : 'empty');
+    this.rootEl.setAttribute('data-grainread-state', variant === 'error' ? 'error' : 'empty');
     this.setStatus(message, variant, key);
     this.scheduleAutoDismiss();
   }
@@ -417,14 +417,14 @@ export class OverlayController {
 
     const root = document.createElement('div');
     root.id = OVERLAY_ROOT_ID;
-    root.setAttribute('data-cliplens-state', 'loading');
-    root.setAttribute('data-cliplens-request-id', String(requestId));
-    if (this.sessionMode) root.setAttribute('data-cliplens-mode', this.sessionMode);
+    root.setAttribute('data-grainread-state', 'loading');
+    root.setAttribute('data-grainread-request-id', String(requestId));
+    if (this.sessionMode) root.setAttribute('data-grainread-mode', this.sessionMode);
 
     const linesLayer = document.createElement('div');
-    linesLayer.className = 'cliplens-lines-layer';
+    linesLayer.className = 'grainread-lines-layer';
     const controls = document.createElement('div');
-    controls.className = 'cliplens-controls';
+    controls.className = 'grainread-controls';
 
     const makeBtn = (cls: string, ariaKey: MessageKey, titleKey: MessageKey, text: string, onClick: () => void) => {
       const btn = document.createElement('button');
@@ -445,12 +445,12 @@ export class OverlayController {
       return btn;
     };
 
-    const selectAllBtn = makeBtn('cliplens-select-all', 'overlaySelectAllAria', 'overlaySelectAllTitle', t('overlaySelectAll'), () => {
+    const selectAllBtn = makeBtn('grainread-select-all', 'overlaySelectAllAria', 'overlaySelectAllTitle', t('overlaySelectAll'), () => {
       focusWindow();
       this.selectAll();
     });
     selectAllBtn.hidden = true;
-    const closeBtn = makeBtn('cliplens-close', 'overlayCloseAria', 'overlayCloseTitle', '×', () => this.dismiss());
+    const closeBtn = makeBtn('grainread-close', 'overlayCloseAria', 'overlayCloseTitle', '×', () => this.dismiss());
 
     controls.append(selectAllBtn, closeBtn);
     root.append(linesLayer, controls);
@@ -501,7 +501,7 @@ export class OverlayController {
     if (!this.rootEl) return;
     if (!this.statusEl) {
       this.statusEl = document.createElement('div');
-      this.statusEl.className = 'cliplens-status';
+      this.statusEl.className = 'grainread-status';
       this.statusEl.setAttribute('role', 'status');
       this.statusEl.setAttribute('aria-live', 'polite');
       this.rootEl.appendChild(this.statusEl);
@@ -510,7 +510,7 @@ export class OverlayController {
     this.statusEl.replaceChildren();
     if (variant === 'loading') {
       const spinner = document.createElement('span');
-      spinner.className = 'cliplens-spinner';
+      spinner.className = 'grainread-spinner';
       spinner.setAttribute('aria-hidden', 'true');
       this.statusEl.appendChild(spinner);
     }

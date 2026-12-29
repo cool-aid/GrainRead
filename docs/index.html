@@ -3,43 +3,43 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ClipLens — Offline Image OCR &amp; Private Text Extractor for Chrome</title>
+    <title>GrainRead — Offline Image OCR &amp; Private Text Extractor for Chrome</title>
     <meta
       name="description"
       content="Copy text from webpage images, paused videos, and screen regions with 100% offline, on-device WebGPU/WASM OCR. No cloud uploads, no tracking, no <all_urls> permission."
     />
-    <link rel="canonical" href="https://cool-aid.github.io/ClipLens/" />
+    <link rel="canonical" href="https://cool-aid.github.io/GrainRead/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="ClipLens — Offline Image OCR &amp; Private Text Extractor" />
+    <meta property="og:title" content="GrainRead — Offline Image OCR &amp; Private Text Extractor" />
     <meta
       property="og:description"
       content="Select and copy text from webpage images, paused videos, and screen regions using 100% on-device PP-OCRv5 OCR. Light-DOM output works seamlessly with TransMatrix."
     />
-    <meta property="og:url" content="https://cool-aid.github.io/ClipLens/" />
+    <meta property="og:url" content="https://cool-aid.github.io/GrainRead/" />
     <meta
       property="og:image"
-      content="https://raw.githubusercontent.com/cool-aid/ClipLens/main/store/marquee-promo-tile-1400x560.png"
+      content="https://raw.githubusercontent.com/cool-aid/GrainRead/main/store/marquee-promo-tile-1400x560.png"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ClipLens — Offline Image OCR &amp; Private Text Extractor" />
+    <meta name="twitter:title" content="GrainRead — Offline Image OCR &amp; Private Text Extractor" />
     <meta
       name="twitter:description"
       content="100% offline, privacy-first Chrome extension for extracting selectable text from images, paused videos, and screen regions."
     />
     <meta
       name="twitter:image"
-      content="https://raw.githubusercontent.com/cool-aid/ClipLens/main/store/marquee-promo-tile-1400x560.png"
+      content="https://raw.githubusercontent.com/cool-aid/GrainRead/main/store/marquee-promo-tile-1400x560.png"
     />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "ClipLens – Offline Image OCR & Private Text Extractor",
-        "alternateName": "ClipLens",
+        "name": "GrainRead – Offline Image OCR & Private Text Extractor",
+        "alternateName": "GrainRead",
         "applicationCategory": "BrowserApplication",
         "operatingSystem": "Google Chrome, Microsoft Edge, Chromium",
-        "url": "https://cool-aid.github.io/ClipLens/",
-        "downloadUrl": "https://chromewebstore.google.com/detail/cliplens/eainlaeccbdcdpnblbopmchflbmpmejh",
+        "url": "https://cool-aid.github.io/GrainRead/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/grainread/eainlaeccbdcdpnblbopmchflbmpmejh",
         "softwareVersion": "0.1.3",
         "description": "On-demand Live Text overlay Chrome extension that extracts selectable text from webpage images, paused video frames, and screen regions using 100% offline on-device WebGPU/WASM OCR (PP-OCRv5).",
         "offers": {
@@ -65,23 +65,23 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does ClipLens upload images or text to any server?",
+            "name": "Does GrainRead upload images or text to any server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. ClipLens runs 100% locally on your device using bundled PP-OCRv5 models and ONNX Runtime Web (WebGPU with automatic WASM fallback). There is no cloud upload, analytics, or tracking."
+              "text": "No. GrainRead runs 100% locally on your device using bundled PP-OCRv5 models and ONNX Runtime Web (WebGPU with automatic WASM fallback). There is no cloud upload, analytics, or tracking."
             }
           },
           {
             "@type": "Question",
-            "name": "Can ClipLens extract text from paused videos and screen regions?",
+            "name": "Can GrainRead extract text from paused videos and screen regions?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Right-click any image or paused HTML5 video and choose Select Text with ClipLens, or press Alt+Shift+X (Option+Shift+X on macOS) to drag a marquee over any visible screen region."
+              "text": "Yes. Right-click any image or paused HTML5 video and choose Select Text with GrainRead, or press Alt+Shift+X (Option+Shift+X on macOS) to drag a marquee over any visible screen region."
             }
           },
           {
             "@type": "Question",
-            "name": "Which languages does ClipLens support offline?",
+            "name": "Which languages does GrainRead support offline?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "English/Latin, Simplified Chinese, Traditional Chinese, and Japanese are bundled offline by default. Optional on-demand packs add Korean, European Latin, Cyrillic, Arabic (RTL), Devanagari, Thai, and Greek."
@@ -89,10 +89,10 @@
           },
           {
             "@type": "Question",
-            "name": "Does ClipLens work with translation extensions like TransMatrix?",
+            "name": "Does GrainRead work with translation extensions like TransMatrix?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Because ClipLens renders its transparent selectable text layer directly in the page's light DOM rather than inside a closed Shadow Root, you can drag-select recognized text and translate it immediately with TransMatrix or any selection-based extension."
+              "text": "Yes. Because GrainRead renders its transparent selectable text layer directly in the page's light DOM rather than inside a closed Shadow Root, you can drag-select recognized text and translate it immediately with TransMatrix or any selection-based extension."
             }
           }
         ]
@@ -263,7 +263,7 @@
     <main>
       <header>
         <span class="eyebrow">100% Offline &middot; On-Device OCR &middot; No &lt;all_urls&gt;</span>
-        <h1>ClipLens — Copy Text From Images, Paused Videos &amp; Screen Regions</h1>
+        <h1>GrainRead — Copy Text From Images, Paused Videos &amp; Screen Regions</h1>
         <p class="lead">
           Privacy-first Chrome Manifest V3 extension that runs PP-OCRv5 directly on your device via
           WebGPU/WASM and mounts a selectable light-DOM text layer over images and video frames.
@@ -271,16 +271,16 @@
         <div class="cta-row">
           <a
             class="btn btn-primary"
-            href="https://chromewebstore.google.com/detail/cliplens/eainlaeccbdcdpnblbopmchflbmpmejh"
+            href="https://chromewebstore.google.com/detail/grainread/eainlaeccbdcdpnblbopmchflbmpmejh"
             >Add to Chrome (Free)</a
           >
-          <a class="btn" href="https://github.com/cool-aid/ClipLens">View on GitHub</a>
-          <a class="btn" href="https://cool-aid.github.io/ClipLens/privacy.html">Privacy Policy</a>
+          <a class="btn" href="https://github.com/cool-aid/GrainRead">View on GitHub</a>
+          <a class="btn" href="https://cool-aid.github.io/GrainRead/privacy.html">Privacy Policy</a>
         </div>
       </header>
 
       <section>
-        <h2>Why Choose ClipLens</h2>
+        <h2>Why Choose GrainRead</h2>
         <div class="grid">
           <div class="card">
             <h3>100% On-Device &amp; Offline</h3>
@@ -320,7 +320,7 @@
           <thead>
             <tr>
               <th>Capability</th>
-              <th>ClipLens</th>
+              <th>GrainRead</th>
               <th>Typical Cloud OCR Extensions</th>
             </tr>
           </thead>
@@ -357,7 +357,7 @@
       <section>
         <h2>Works Seamlessly With TransMatrix</h2>
         <p>
-          Pair ClipLens with
+          Pair GrainRead with
           <a href="https://cool-aid.github.io/TransMatrixV2/">TransMatrix</a>
           (<a
             href="https://chromewebstore.google.com/detail/transmatrix-%E2%80%93-on-device-m/acdgfonpcgbejllbhpbgccgfiachfddb"
@@ -370,7 +370,7 @@
       <section>
         <h2>FAQ</h2>
         <details>
-          <summary>Does ClipLens upload images or text to any server?</summary>
+          <summary>Does GrainRead upload images or text to any server?</summary>
           <p>
             No. All OCR runs locally on your device inside the extension's offscreen document using
             bundled PP-OCRv5 models. There are no analytics, telemetry, or cloud uploads.
@@ -385,7 +385,7 @@
           </p>
         </details>
         <details>
-          <summary>Does ClipLens work on Microsoft Edge and other Chromium browsers?</summary>
+          <summary>Does GrainRead work on Microsoft Edge and other Chromium browsers?</summary>
           <p>
             Yes. You can install directly from the Chrome Web Store on both Google Chrome and
             Microsoft Edge, or load unpacked builds from GitHub Releases.
@@ -394,11 +394,11 @@
       </section>
 
       <footer>
-        <span>ClipLens &middot; PolyForm Noncommercial License 1.0.0</span>
+        <span>GrainRead &middot; PolyForm Noncommercial License 1.0.0</span>
         <span>
-          <a href="https://cool-aid.github.io/ClipLens/privacy.html">Privacy Policy</a> &middot;
-          <a href="https://cool-aid.github.io/ClipLens/llms.txt">llms.txt</a> &middot;
-          <a href="https://github.com/cool-aid/ClipLens/releases">Releases</a>
+          <a href="https://cool-aid.github.io/GrainRead/privacy.html">Privacy Policy</a> &middot;
+          <a href="https://cool-aid.github.io/GrainRead/llms.txt">llms.txt</a> &middot;
+          <a href="https://github.com/cool-aid/GrainRead/releases">Releases</a>
         </span>
       </footer>
     </main>

@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "ClipLens – オフライン画像文字抽出＆プライバシー重視OCR"
+    "message": "GrainRead – オフライン画像文字抽出＆プライバシー重視OCR"
   },
   "extDescription": {
     "message": "Web画像・一時停止動画・画面領域からテキストをコピー。クラウド送信なしの100%オフラインOCR。"
   },
   "commandCaptureRegion": {
-    "message": "ClipLensで画面の範囲をキャプチャ"
+    "message": "GrainReadで画面の範囲をキャプチャ"
   },
   "contextMenuSelectText": {
-    "message": "ClipLensでテキストを選択"
+    "message": "GrainReadでテキストを選択"
   },
   "popupSubtitle": {
     "message": "オンデバイスOCR"
@@ -192,7 +192,7 @@
     "message": "すべてのテキストを選択"
   },
   "overlayCloseAria": {
-    "message": "ClipLensオーバーレイを閉じる"
+    "message": "GrainReadオーバーレイを閉じる"
   },
   "overlayCloseTitle": {
     "message": "閉じる（Esc）"

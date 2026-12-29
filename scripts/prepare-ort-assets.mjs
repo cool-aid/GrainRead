@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Copies ONNX Runtime Web WASM and JSEP (WebGPU) runtime binaries from
- * `node_modules/onnxruntime-web/dist` into `public/ort/` so ClipLens can run
+ * `node_modules/onnxruntime-web/dist` into `public/ort/` so GrainRead can run
  * fully offline in the Chrome MV3 offscreen document without external CDNs.
  */
 

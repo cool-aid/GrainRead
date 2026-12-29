@@ -1,10 +1,10 @@
-# ClipLens
+# GrainRead
 
 [English](README.md) | 简体中文
 
-**ClipLens** 是一款独立、注重隐私的 Chrome Manifest V3 扩展，可按需为网页图片、暂停的视频帧和屏幕区域叠加可选择的实况文本（Live Text）层。右键单击图片或视频并选择 **使用 ClipLens 选取文字**，或按下 `Alt+Shift+X`（macOS 上为 `Option+Shift+X`）/ 点击弹窗中的 **截取区域** 按钮，即可在 offscreen 文档中 100% 本地运行 OCR（优先 WebGPU，自动回退至 WASM），并在页面的 light DOM 中挂载透明、可选取的文字层。
+**GrainRead** 是一款独立、注重隐私的 Chrome Manifest V3 扩展，可按需为网页图片、暂停的视频帧和屏幕区域叠加可选择的实况文本（Live Text）层。右键单击图片或视频并选择 **使用 GrainRead 选取文字**，或按下 `Alt+Shift+X`（macOS 上为 `Option+Shift+X`）/ 点击弹窗中的 **截取区域** 按钮，即可在 offscreen 文档中 100% 本地运行 OCR（优先 WebGPU，自动回退至 WASM），并在页面的 light DOM 中挂载透明、可选取的文字层。
 
-由于文字层直接位于 light DOM 中（而非 Shadow Root 内），原生的拖动选中、标准复制快捷键（`Ctrl/Cmd+C`）以及其他基于文本选取的浏览器扩展均可与 ClipLens 无缝协作，无需任何额外适配。
+由于文字层直接位于 light DOM 中（而非 Shadow Root 内），原生的拖动选中、标准复制快捷键（`Ctrl/Cmd+C`）以及其他基于文本选取的浏览器扩展均可与 GrainRead 无缝协作，无需任何额外适配。
 
 ## 演示
 
@@ -14,13 +14,13 @@ https://github.com/user-attachments/assets/18a0cdbb-f17c-45e5-967a-f1e8fc1601e4
 
 ### Chrome 应用商店（推荐）
 
-直接从 [Chrome 应用商店](https://chromewebstore.google.com/detail/cliplens/eainlaeccbdcdpnblbopmchflbmpmejh) 安装（支持 Google Chrome 和 Microsoft Edge）。
+直接从 [Chrome 应用商店](https://chromewebstore.google.com/detail/grainread/eainlaeccbdcdpnblbopmchflbmpmejh) 安装（支持 Google Chrome 和 Microsoft Edge）。
 
 ### GitHub Releases（手动安装）
 
-如需开箱即用的构建包，请从 [GitHub Releases](https://github.com/cool-aid/ClipLens/releases) 下载最新稳定版本：
+如需开箱即用的构建包，请从 [GitHub Releases](https://github.com/cool-aid/GrainRead/releases) 下载最新稳定版本：
 
-1. 从最新 Release 中下载 `ClipLens-v*.zip` 并解压。
+1. 从最新 Release 中下载 `GrainRead-v*.zip` 并解压。
 2. 打开 `chrome://extensions`（Chrome）或 `edge://extensions`（Edge），并开启 **开发者模式**。
 3. 点击 **加载已解压的扩展程序**，选择解压后的文件夹（包含 `manifest.json` 的目录）。
 
@@ -76,7 +76,7 @@ npm run build
 
 1. 在 Chrome 中打开 `chrome://extensions` 并开启 **开发者模式**。
 2. 点击 **加载已解压的扩展程序**，选择 `.output/chrome-mv3`。
-3. 打开任意网页，右键单击图片或视频并选择 **使用 ClipLens 选取文字**，或按下 `Alt+Shift+X`（macOS 上为 `Option+Shift+X`）截取屏幕区域。
+3. 打开任意网页，右键单击图片或视频并选择 **使用 GrainRead 选取文字**，或按下 `Alt+Shift+X`（macOS 上为 `Option+Shift+X`）截取屏幕区域。
 
 ### 开发与测试
 
@@ -134,7 +134,7 @@ npm run test       # 运行 Vitest 单元测试
 
 ## 许可与致谢
 
-- **ClipLens 源代码**：基于 [PolyForm Noncommercial License 1.0.0](LICENSE) 许可发布——个人与非商业用途免费；未经单独许可，不得用于商业用途。
+- **GrainRead 源代码**：基于 [PolyForm Noncommercial License 1.0.0](LICENSE) 许可发布——个人与非商业用途免费；未经单独许可，不得用于商业用途。
 - **PaddleOCR / PP-OCRv5 模型**：由 [PaddlePaddle 团队](https://github.com/PaddlePaddle/PaddleOCR) 开发，基于 **Apache License 2.0** 发布。
 - **RapidOCR ONNX 转换模型**：由 [RapidAI/RapidOCR](https://github.com/RapidAI/RapidOCR) 转换并分发，基于 **Apache License 2.0** 发布。
 - **ONNX Runtime Web**：由 Microsoft（[onnxruntime](https://github.com/microsoft/onnxruntime)）开发，基于 **MIT License** 发布。

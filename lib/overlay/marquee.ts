@@ -125,9 +125,9 @@ export class MarqueeController {
     root.setAttribute('data-dragging', 'false');
 
     const box = document.createElement('div');
-    box.className = 'cliplens-marquee-box';
+    box.className = 'grainread-marquee-box';
     const hint = document.createElement('div');
-    hint.className = 'cliplens-marquee-hint';
+    hint.className = 'grainread-marquee-hint';
     hint.textContent = t('marqueeHint');
     root.append(box, hint);
 

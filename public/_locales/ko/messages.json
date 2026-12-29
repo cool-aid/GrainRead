@@ -1,15 +1,15 @@
 {
   "extName": {
-    "message": "ClipLens – 오프라인 이미지 텍스트 추출 & 비공개 OCR"
+    "message": "GrainRead – 오프라인 이미지 텍스트 추출 & 비공개 OCR"
   },
   "extDescription": {
     "message": "웹페이지 이미지, 일시정지 동영상, 화면 영역에서 텍스트 복사. 클라우드 업로드 없는 100% 오프라인 OCR."
   },
   "commandCaptureRegion": {
-    "message": "ClipLens로 화면 영역 캡처"
+    "message": "GrainRead로 화면 영역 캡처"
   },
   "contextMenuSelectText": {
-    "message": "ClipLens로 텍스트 선택"
+    "message": "GrainRead로 텍스트 선택"
   },
   "popupSubtitle": {
     "message": "온디바이스 OCR"
@@ -192,7 +192,7 @@
     "message": "모든 텍스트 선택"
   },
   "overlayCloseAria": {
-    "message": "ClipLens 오버레이 닫기"
+    "message": "GrainRead 오버레이 닫기"
   },
   "overlayCloseTitle": {
     "message": "닫기(Esc)"

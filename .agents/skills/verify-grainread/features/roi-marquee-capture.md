@@ -4,44 +4,44 @@ Lets users press `Alt+Shift+X` (`Option+Shift+X` on macOS) or click **Capture Re
 
 ## Sub-features
 
-- `roi-hotkey-entry`: Pressing `Alt+Shift+X` (`Option+Shift+X` on macOS) mounts `#cliplens-marquee-root` over the viewport.
-- `roi-cancel-escape`: Pressing `Escape` (or `Alt+Shift+X` again) removes `#cliplens-marquee-root` without starting OCR.
+- `roi-hotkey-entry`: Pressing `Alt+Shift+X` (`Option+Shift+X` on macOS) mounts `#grainread-marquee-root` over the viewport.
+- `roi-cancel-escape`: Pressing `Escape` (or `Alt+Shift+X` again) removes `#grainread-marquee-root` without starting OCR.
 - `roi-cancel-tiny-drag`: Clicking or dragging a rectangle smaller than 8×8 CSS pixels cancels cleanly without mounting an error overlay.
-- `roi-canvas-capture`: Dragging over `#fixture-canvas-roi` hides the scrim before `captureVisibleTab`, runs OCR on the cropped pixels, and mounts `#cliplens-overlay-root[data-cliplens-state="ready"]` recognizing `"ROI CAPTURE TARGET"` and `"CANVAS REGION 2026"`.
+- `roi-canvas-capture`: Dragging over `#fixture-canvas-roi` hides the scrim before `captureVisibleTab`, runs OCR on the cropped pixels, and mounts `#grainread-overlay-root[data-grainread-state="ready"]` recognizing `"ROI CAPTURE TARGET"` and `"CANVAS REGION 2026"`.
 - `roi-fixed-persist`: Clicking `#outside-area` keeps the ROI overlay mounted until Close (`×`) or `Escape`.
 
 ## How to get to it (user POV)
 
-1. Press `Alt+Shift+X` (`Option+Shift+X` on macOS) or open the ClipLens toolbar popup and click **Capture Region**.
+1. Press `Alt+Shift+X` (`Option+Shift+X` on macOS) or open the GrainRead toolbar popup and click **Capture Region**.
 2. Drag a rectangle over any text on screen (e.g., a `<canvas>` or video frame) and release.
 3. Drag-select or click **Select All** on the mounted text layer, then dismiss with Close (`×`) or `Escape`.
 
-## Driving it with control-cliplens
+## Driving it with control-grainread
 
 Preconditions: Launched instance passes `$CTRL doctor --run-id "$RUN_ID"` and `$CTRL open fixture --run-id "$RUN_ID"` succeeded.
 
 - Enter ROI marquee mode and verify `Escape` cancellation:
   ```bash
   $CTRL trigger-command --run-id "$RUN_ID"
-  $CTRL wait-for --target fixture --selector "#cliplens-marquee-root" --timeout 5000 --run-id "$RUN_ID"
+  $CTRL wait-for --target fixture --selector "#grainread-marquee-root" --timeout 5000 --run-id "$RUN_ID"
   $CTRL press --target fixture --key Escape --run-id "$RUN_ID"
-  $CTRL wait-for --target fixture --absent "#cliplens-marquee-root" --run-id "$RUN_ID"
+  $CTRL wait-for --target fixture --absent "#grainread-marquee-root" --run-id "$RUN_ID"
   ```
-  Observable result: `#cliplens-marquee-root` mounts on command and unmounts cleanly on `Escape` with no `#cliplens-overlay-root` created.
+  Observable result: `#grainread-marquee-root` mounts on command and unmounts cleanly on `Escape` with no `#grainread-overlay-root` created.
 
 - Verify sub-8×8px drag cancels cleanly:
   ```bash
   $CTRL trigger-command --run-id "$RUN_ID"
-  $CTRL wait-for --target fixture --selector "#cliplens-marquee-root" --timeout 5000 --run-id "$RUN_ID"
+  $CTRL wait-for --target fixture --selector "#grainread-marquee-root" --timeout 5000 --run-id "$RUN_ID"
   $CTRL drag-marquee --x1 200 --y1 200 --x2 203 --y2 203 --run-id "$RUN_ID"
-  $CTRL wait-for --target fixture --absent "#cliplens-marquee-root" --run-id "$RUN_ID"
+  $CTRL wait-for --target fixture --absent "#grainread-marquee-root" --run-id "$RUN_ID"
   ```
   Observable result: Marquee closes cleanly with no OCR request or error notice.
 
 - Capture `#fixture-canvas-roi` and verify recognized light-DOM text:
   ```bash
   $CTRL trigger-command --run-id "$RUN_ID"
-  $CTRL wait-for --target fixture --selector "#cliplens-marquee-root" --timeout 5000 --run-id "$RUN_ID"
+  $CTRL wait-for --target fixture --selector "#grainread-marquee-root" --timeout 5000 --run-id "$RUN_ID"
   $CTRL drag-marquee --selector "#fixture-canvas-roi" --run-id "$RUN_ID"
   $CTRL wait-for --target fixture --state ready --timeout 30000 --run-id "$RUN_ID"
   $CTRL snapshot --target fixture --out "$EVIDENCE/roi-marquee-capture/canvas-ready.json" --run-id "$RUN_ID"
@@ -54,7 +54,7 @@ Preconditions: Launched instance passes `$CTRL doctor --run-id "$RUN_ID"` and `$
   $CTRL click --target fixture --selector "#outside-area" --run-id "$RUN_ID"
   $CTRL snapshot --target fixture --run-id "$RUN_ID"
   $CTRL press --target fixture --key Escape --run-id "$RUN_ID"
-  $CTRL wait-for --target fixture --absent "#cliplens-overlay-root" --run-id "$RUN_ID"
+  $CTRL wait-for --target fixture --absent "#grainread-overlay-root" --run-id "$RUN_ID"
   ```
   Observable result: `overlay.state` stays `"ready"` after the outside click and the overlay is removed on `Escape`.
 
