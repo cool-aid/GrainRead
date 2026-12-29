@@ -4,7 +4,7 @@ export default defineConfig({
   manifest: {
     name: '__MSG_extName__',
     short_name: 'GrainRead',
-    version: '0.1.3',
+    version: '0.1.4',
     default_locale: 'en',
     description: '__MSG_extDescription__',
     permissions: ['activeTab', 'contextMenus', 'offscreen', 'scripting', 'storage'],

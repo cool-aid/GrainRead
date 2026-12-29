@@ -1,6 +1,6 @@
 {
   "name": "grainread",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "type": "module",
   "description": "On-demand Live Text overlay Chrome extension with fully on-device WebGPU/WASM OCR and light-DOM text selection.",
