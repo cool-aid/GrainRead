@@ -134,12 +134,14 @@ Managed from the toolbar popup and fetched from [`monkt/paddleocr-onnx`](https:/
 
 ## Works Seamlessly With TransMatrix
 
-Because GrainRead mounts its OCR text layer directly in the page's light DOM, you can select recognized text from images, paused videos, or screen captures and immediately translate it with [**TransMatrix**](https://chromewebstore.google.com/detail/transmatrix-%E2%80%93-on-device-m/acdgfonpcgbejllbhpbgccgfiachfddb) ([GitHub](https://github.com/cool-aid/TransMatrixV2))—an on-device multi-language translator with Chrome Built-in AI, LM Studio/Ollama local mode, grammar explanations, furigana/pinyin annotations, and offline read aloud.
+Because GrainRead mounts its OCR text layer directly in the page's light DOM, you can select recognized text from images, paused videos, or screen captures and immediately translate it with [**TransMatrix**](https://chromewebstore.google.com/detail/transmatrix-%E2%80%93-on-device-m/acdgfonpcgbejllbhpbgccgfiachfddb) ([Landing Page](https://cool-aid.github.io/TransMatrixV2/) · [GitHub](https://github.com/cool-aid/TransMatrixV2))—an on-device multi-language translator with Chrome Built-in AI, LM Studio/Ollama local mode, grammar explanations, furigana/pinyin annotations, and offline read aloud.
 
 ## Documentation & Privacy
 
 - [Landing Page](https://cool-aid.github.io/GrainRead/)
 - [Privacy Policy](https://cool-aid.github.io/GrainRead/privacy.html)
+- [LLM Summary (`llms.txt`)](https://cool-aid.github.io/GrainRead/llms.txt)
+- [Full LLM Context (`llms-full.txt`)](https://cool-aid.github.io/GrainRead/llms-full.txt)
 
 ## Licensing & Attribution
 

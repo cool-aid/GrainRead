@@ -3,14 +3,32 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GrainRead — Offline Image OCR &amp; Private Text Extractor for Chrome</title>
+    <title>GrainRead — Offline Image OCR &amp; 100% Private Text Extractor</title>
     <meta
       name="description"
-      content="Copy text from webpage images, paused videos, and screen regions with 100% offline, on-device WebGPU/WASM OCR. No cloud uploads, no tracking, no <all_urls> permission."
+      content="Copy text from webpage images, paused videos, and screen regions with 100% offline, on-device WebGPU/WASM OCR (PP-OCRv5). No cloud uploads, no tracking, no <all_urls> permission."
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
     />
     <link rel="canonical" href="https://cool-aid.github.io/GrainRead/" />
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href="https://cool-aid.github.io/GrainRead/llms.txt"
+      title="GrainRead LLM Summary"
+    />
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href="https://cool-aid.github.io/GrainRead/llms-full.txt"
+      title="GrainRead Full LLM Context"
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="GrainRead — Offline Image OCR &amp; Private Text Extractor" />
+    <meta property="og:site_name" content="GrainRead" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="GrainRead — Offline Image OCR &amp; 100% Private Text Extractor" />
     <meta
       property="og:description"
       content="Select and copy text from webpage images, paused videos, and screen regions using 100% on-device PP-OCRv5 OCR. Light-DOM output works seamlessly with TransMatrix."
@@ -20,8 +38,14 @@
       property="og:image"
       content="https://raw.githubusercontent.com/cool-aid/GrainRead/main/store/marquee-promo-tile-1400x560.png"
     />
+    <meta
+      property="og:image:alt"
+      content="GrainRead offline image and paused video OCR Chrome extension preview"
+    />
+    <meta property="og:image:width" content="1400" />
+    <meta property="og:image:height" content="560" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="GrainRead — Offline Image OCR &amp; Private Text Extractor" />
+    <meta name="twitter:title" content="GrainRead — Offline Image OCR &amp; 100% Private Text Extractor" />
     <meta
       name="twitter:description"
       content="100% offline, privacy-first Chrome extension for extracting selectable text from images, paused videos, and screen regions."
@@ -33,67 +57,160 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "GrainRead – Offline Image OCR & Private Text Extractor",
-        "alternateName": "GrainRead",
-        "applicationCategory": "BrowserApplication",
-        "operatingSystem": "Google Chrome, Microsoft Edge, Chromium",
-        "url": "https://cool-aid.github.io/GrainRead/",
-        "downloadUrl": "https://chromewebstore.google.com/detail/grainread/eainlaeccbdcdpnblbopmchflbmpmejh",
-        "softwareVersion": "0.1.4",
-        "description": "On-demand Live Text overlay Chrome extension that extracts selectable text from webpage images, paused video frames, and screen regions using 100% offline on-device WebGPU/WASM OCR (PP-OCRv5).",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "featureList": [
-          "100% on-device offline OCR via ONNX Runtime Web (WebGPU with WASM fallback)",
-          "Works on webpage images, paused video frames, and marquee screen regions (Alt+Shift+X)",
-          "Light-DOM selectable text layer compatible with native copy and translation extensions like TransMatrix",
-          "Minimal permissions: activeTab, contextMenus, offscreen, scripting, storage (no <all_urls>)",
-          "Bundled English, Chinese (Simplified & Traditional), and Japanese PP-OCRv5 models",
-          "Optional offline language packs: Korean, European Latin, Cyrillic, Arabic (RTL), Devanagari, Thai, and Greek",
-          "Layout-aware overlay with rotated text quads, vertical CJK, and object-fit alignment"
-        ]
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
+        "@graph": [
           {
-            "@type": "Question",
-            "name": "Does GrainRead upload images or text to any server?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. GrainRead runs 100% locally on your device using bundled PP-OCRv5 models and ONNX Runtime Web (WebGPU with automatic WASM fallback). There is no cloud upload, analytics, or tracking."
+            "@type": "Person",
+            "@id": "https://cool-aid.github.io/GrainRead/#developer",
+            "name": "cool-aid",
+            "url": "https://github.com/cool-aid",
+            "sameAs": ["https://github.com/cool-aid"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://cool-aid.github.io/GrainRead/#website",
+            "name": "GrainRead",
+            "url": "https://cool-aid.github.io/GrainRead/",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://cool-aid.github.io/GrainRead/#developer"
             }
           },
           {
-            "@type": "Question",
-            "name": "Can GrainRead extract text from paused videos and screen regions?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Right-click any image or paused HTML5 video and choose Select Text with GrainRead, or press Alt+Shift+X (Option+Shift+X on macOS) to drag a marquee over any visible screen region."
+            "@type": "WebPage",
+            "@id": "https://cool-aid.github.io/GrainRead/#webpage",
+            "url": "https://cool-aid.github.io/GrainRead/",
+            "name": "GrainRead — Offline Image OCR & 100% Private Text Extractor",
+            "description": "Copy text from webpage images, paused videos, and screen regions with 100% offline, on-device WebGPU/WASM OCR (PP-OCRv5).",
+            "inLanguage": "en",
+            "datePublished": "2026-12-21",
+            "dateModified": "2026-12-31",
+            "isPartOf": {
+              "@id": "https://cool-aid.github.io/GrainRead/#website"
+            },
+            "about": {
+              "@id": "https://cool-aid.github.io/GrainRead/#app"
             }
           },
           {
-            "@type": "Question",
-            "name": "Which languages does GrainRead support offline?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "English/Latin, Simplified Chinese, Traditional Chinese, and Japanese are bundled offline by default. Optional on-demand packs add Korean, European Latin, Cyrillic, Arabic (RTL), Devanagari, Thai, and Greek."
-            }
+            "@type": "SoftwareApplication",
+            "@id": "https://cool-aid.github.io/GrainRead/#app",
+            "name": "GrainRead — Offline Image OCR & 100% Private Text Extractor",
+            "alternateName": "GrainRead",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Google Chrome, Microsoft Edge, Chromium",
+            "softwareRequirements": "Desktop Chromium-based browser with Manifest V3 support",
+            "url": "https://cool-aid.github.io/GrainRead/",
+            "downloadUrl": "https://chromewebstore.google.com/detail/grainread/eainlaeccbdcdpnblbopmchflbmpmejh",
+            "installUrl": "https://chromewebstore.google.com/detail/grainread/eainlaeccbdcdpnblbopmchflbmpmejh",
+            "codeRepository": "https://github.com/cool-aid/GrainRead",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/grainread/eainlaeccbdcdpnblbopmchflbmpmejh",
+              "https://github.com/cool-aid/GrainRead"
+            ],
+            "screenshot": "https://raw.githubusercontent.com/cool-aid/GrainRead/main/store/marquee-promo-tile-1400x560.png",
+            "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/",
+            "isAccessibleForFree": true,
+            "softwareVersion": "0.1.4",
+            "dateModified": "2026-12-31",
+            "author": {
+              "@id": "https://cool-aid.github.io/GrainRead/#developer"
+            },
+            "description": "On-demand Live Text overlay Chrome extension that extracts selectable text from webpage images, paused video frames, and screen regions using 100% offline on-device WebGPU/WASM OCR (PP-OCRv5).",
+            "permissions": "activeTab, contextMenus, offscreen, scripting, storage (no <all_urls> host permission)",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "100% on-device offline OCR via ONNX Runtime Web (WebGPU with automatic WASM fallback)",
+              "Works on webpage images, paused video frames, and marquee screen regions (Alt+Shift+X)",
+              "Light-DOM selectable text layer compatible with native copy and translation extensions like TransMatrix",
+              "Minimal permissions: activeTab, contextMenus, offscreen, scripting, storage (no <all_urls>)",
+              "Bundled English, Chinese (Simplified & Traditional), and Japanese PP-OCRv5 models (4.60 MB det + 15.86 MB rec)",
+              "7 optional offline language packs: Korean, European Latin, Cyrillic, Arabic (RTL), Devanagari, Thai, and Greek",
+              "Layout-aware overlay with rotated text quads, vertical CJK, RTL Arabic, and object-fit alignment"
+            ]
           },
           {
-            "@type": "Question",
-            "name": "Does GrainRead work with translation extensions like TransMatrix?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Because GrainRead renders its transparent selectable text layer directly in the page's light DOM rather than inside a closed Shadow Root, you can drag-select recognized text and translate it immediately with TransMatrix or any selection-based extension."
-            }
+            "@type": "HowTo",
+            "@id": "https://cool-aid.github.io/GrainRead/#howto",
+            "name": "How to Copy Text From Webpage Images and Paused Videos Offline in Chrome",
+            "description": "Extract selectable text from any webpage image, paused HTML5 video frame, or screen region using GrainRead's on-device PP-OCRv5 engine.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Install GrainRead",
+                "text": "Add GrainRead for free from the Chrome Web Store on Google Chrome, Microsoft Edge, or any Chromium desktop browser."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Trigger OCR on an image, video, or region",
+                "text": "Right-click any webpage image or paused HTML5 video and choose Select Text with GrainRead, or press Alt+Shift+X (Option+Shift+X on macOS) to drag a marquee over any visible screen region."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Select, copy, or translate the text",
+                "text": "Drag-select directly over the transparent light-DOM text layer, click Select All, press Ctrl/Cmd+C to copy, or translate immediately with TransMatrix."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://cool-aid.github.io/GrainRead/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does GrainRead upload images or text to any server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. GrainRead runs 100% locally on your device inside an isolated Manifest V3 offscreen document using bundled PP-OCRv5 models and ONNX Runtime Web (WebGPU with automatic WASM fallback). There is no cloud upload, analytics, or tracking."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can GrainRead extract text from paused videos and screen regions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Right-click any image or paused HTML5 video and choose Select Text with GrainRead, or press Alt+Shift+X (Option+Shift+X on macOS) or click Capture Region in the popup to drag a marquee over any visible screen region."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which languages does GrainRead support offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "English/Latin, Simplified Chinese, Traditional Chinese, and Japanese are bundled offline by default. Seven optional on-demand packs (cached offline in IndexedDB) add Korean, European Latin, Cyrillic, Arabic (RTL), Devanagari, Thai, and Greek."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does GrainRead work with translation extensions like TransMatrix?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Because GrainRead renders its transparent selectable text layer directly in the webpage's light DOM rather than inside a closed Shadow Root, you can drag-select recognized text and translate it immediately with TransMatrix or any selection-based extension."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What permissions does GrainRead request?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GrainRead requests only activeTab, contextMenus, offscreen, scripting, and storage. It does not request broad <all_urls> host permissions and only accesses a tab when you explicitly invoke it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does GrainRead work on Microsoft Edge and other Chromium browsers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. You can install GrainRead directly from the Chrome Web Store on Google Chrome, Microsoft Edge, Brave, and other Chromium desktop browsers, or load unpacked builds from GitHub Releases."
+                }
+              }
+            ]
           }
         ]
       }
@@ -131,11 +248,11 @@
         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       }
       main {
-        max-width: 820px;
+        max-width: 840px;
         margin: 0 auto;
       }
       header {
-        margin-bottom: 2.5rem;
+        margin-bottom: 2.2rem;
       }
       .eyebrow {
         display: inline-block;
@@ -147,6 +264,11 @@
         border-radius: 999px;
         margin-bottom: 0.85rem;
       }
+      .meta-line {
+        font-size: 0.88rem;
+        color: var(--muted);
+        margin: 0.9rem 0 0;
+      }
       h1 {
         font-size: clamp(1.9rem, 4vw, 2.6rem);
         line-height: 1.15;
@@ -154,9 +276,19 @@
         letter-spacing: -0.02em;
       }
       .lead {
-        font-size: 1.12rem;
+        font-size: 1.1rem;
         color: var(--muted);
         margin: 0 0 1.4rem;
+      }
+      .capsule {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 1rem 1.15rem;
+        margin: 0 0 1.25rem;
+      }
+      .capsule p {
+        margin: 0;
       }
       .cta-row {
         display: flex;
@@ -186,7 +318,7 @@
       }
       h2 {
         font-size: 1.4rem;
-        margin: 0 0 0.8rem;
+        margin: 0 0 0.85rem;
         padding-bottom: 0.45rem;
         border-bottom: 1px solid var(--border);
       }
@@ -210,31 +342,43 @@
         font-size: 0.95rem;
         color: var(--muted);
       }
+      ol.steps {
+        padding-left: 1.35rem;
+        margin: 0.5rem 0 0;
+      }
+      ol.steps li {
+        margin-bottom: 0.65rem;
+      }
       table {
         width: 100%;
         border-collapse: collapse;
         font-size: 0.95rem;
       }
-      th, td {
+      th,
+      td {
         text-align: left;
         padding: 0.6rem 0.75rem;
         border-bottom: 1px solid var(--border);
+        vertical-align: top;
       }
       th {
         background: var(--surface);
       }
-      details {
+      .faq-list {
+        display: grid;
+        gap: 0.85rem;
+      }
+      .faq-item {
         border: 1px solid var(--border);
         border-radius: 8px;
-        padding: 0.75rem 1rem;
-        margin-bottom: 0.65rem;
+        padding: 0.9rem 1.1rem;
       }
-      summary {
-        font-weight: 600;
-        cursor: pointer;
+      .faq-item h3 {
+        margin: 0 0 0.4rem;
+        font-size: 1.02rem;
       }
-      details p {
-        margin: 0.55rem 0 0;
+      .faq-item p {
+        margin: 0;
         color: var(--muted);
       }
       a {
@@ -262,7 +406,7 @@
   <body>
     <main>
       <header>
-        <span class="eyebrow">100% Offline &middot; On-Device OCR &middot; No &lt;all_urls&gt;</span>
+        <span class="eyebrow">100% Offline &middot; On-Device PP-OCRv5 &middot; No &lt;all_urls&gt;</span>
         <h1>GrainRead — Copy Text From Images, Paused Videos &amp; Screen Regions</h1>
         <p class="lead">
           Privacy-first Chrome Manifest V3 extension that runs PP-OCRv5 directly on your device via
@@ -277,16 +421,29 @@
           <a class="btn" href="https://github.com/cool-aid/GrainRead">View on GitHub</a>
           <a class="btn" href="https://cool-aid.github.io/GrainRead/privacy.html">Privacy Policy</a>
         </div>
+        <p class="meta-line">
+          Version 0.1.4 &middot; Free (PolyForm Noncommercial 1.0.0) &middot; Updated
+          <time datetime="2026-12-31">December 31, 2026</time>
+        </p>
       </header>
 
-      <section>
-        <h2>Why Choose GrainRead</h2>
+      <section aria-labelledby="what-is-grainread">
+        <h2 id="what-is-grainread">What Is GrainRead?</h2>
+        <div class="capsule">
+          <p>
+            <strong>GrainRead</strong> is a free, 100% offline Chrome extension that turns webpage
+            images, paused HTML5 video frames, and screen regions into selectable Live Text using
+            on-device PaddlePaddle PP-OCRv5 models (4.60 MB detection + 15.86 MB recognition) on
+            ONNX Runtime Web. Unlike cloud OCR tools, it requires no API keys, no accounts, and no
+            <code>&lt;all_urls&gt;</code> host permissions.
+          </p>
+        </div>
         <div class="grid">
           <div class="card">
             <h3>100% On-Device &amp; Offline</h3>
             <p>
-              Runs PP-OCRv5 via ONNX Runtime Web (WebGPU with automatic WASM fallback). Zero cloud
-              uploads, accounts, or API keys.
+              Runs PP-OCRv5 via ONNX Runtime Web (WebGPU with automatic WASM fallback) inside an
+              isolated MV3 offscreen document. Zero cloud uploads or telemetry.
             </p>
           </div>
           <div class="card">
@@ -307,15 +464,97 @@
           <div class="card">
             <h3>Light-DOM Interop</h3>
             <p>
-              Text renders in the page's light DOM so native copy (<code>Ctrl/Cmd+C</code>) and
-              extensions like TransMatrix work seamlessly on top.
+              Text renders directly in the page's light DOM so native copy (<code>Ctrl/Cmd+C</code>)
+              and extensions like TransMatrix work seamlessly on top.
             </p>
           </div>
         </div>
       </section>
 
-      <section>
-        <h2>Quick Comparison</h2>
+      <section aria-labelledby="how-it-works">
+        <h2 id="how-it-works">How Does GrainRead Work?</h2>
+        <ol class="steps">
+          <li>
+            <strong>Install GrainRead:</strong> Add GrainRead for free from the
+            <a
+              href="https://chromewebstore.google.com/detail/grainread/eainlaeccbdcdpnblbopmchflbmpmejh"
+              >Chrome Web Store</a
+            >
+            on Google Chrome, Microsoft Edge, or any Chromium desktop browser.
+          </li>
+          <li>
+            <strong>Trigger OCR on an image, video, or region:</strong> Right-click any webpage
+            image or paused HTML5 video and choose <strong>Select Text with GrainRead</strong>, or
+            press <code>Alt+Shift+X</code> (<code>Option+Shift+X</code> on macOS) to drag a marquee
+            over any visible screen region.
+          </li>
+          <li>
+            <strong>Select, copy, or translate the text:</strong> Drag-select directly over the
+            transparent light-DOM text layer, click <strong>Select All</strong>, press
+            <code>Ctrl/Cmd+C</code> to copy, or translate immediately with
+            <a href="https://cool-aid.github.io/TransMatrixV2/">TransMatrix</a>.
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="technical-specs">
+        <h2 id="technical-specs">Technical Specifications &amp; Supported Scripts</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>OCR Models (Bundled)</td>
+              <td>
+                PaddlePaddle PP-OCRv5 mobile (RapidAI/RapidOCR v3.10.0): <code>det.onnx</code>
+                (4.60 MB), <code>rec.onnx</code> (15.86 MB), <code>dict.txt</code> (72 KB, 18,383
+                characters)
+              </td>
+            </tr>
+            <tr>
+              <td>Runtime Acceleration</td>
+              <td><code>onnxruntime-web</code> with WebGPU (JSEP) and automatic WASM SIMD fallback</td>
+            </tr>
+            <tr>
+              <td>Bundled Offline Scripts</td>
+              <td>English/Latin, Simplified Chinese, Traditional Chinese, Japanese</td>
+            </tr>
+            <tr>
+              <td>Optional Offline Script Packs</td>
+              <td>
+                7 on-demand packs cached in IndexedDB: Korean, European (Latin), Cyrillic, Arabic
+                (RTL), Devanagari, Thai, Greek
+              </td>
+            </tr>
+            <tr>
+              <td>Layout &amp; Geometry Support</td>
+              <td>
+                Rotated text quads, vertical CJK (<code>vertical-rl</code>), RTL Arabic with
+                embedded LTR runs, multi-column order, <code>object-fit</code>, live
+                <code>ResizeObserver</code> resync
+              </td>
+            </tr>
+            <tr>
+              <td>Popup UI Locales</td>
+              <td>10 languages (DE, EN, ES, FR, IT, JA, KO, PT-BR, RU, ZH-CN)</td>
+            </tr>
+            <tr>
+              <td>Manifest Permissions</td>
+              <td>
+                <code>activeTab</code>, <code>contextMenus</code>, <code>offscreen</code>,
+                <code>scripting</code>, <code>storage</code> (no <code>&lt;all_urls&gt;</code>)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="comparison">
+        <h2 id="comparison">How Does GrainRead Compare to Cloud OCR Extensions?</h2>
         <table>
           <thead>
             <tr>
@@ -332,12 +571,12 @@
             </tr>
             <tr>
               <td>Host permission</td>
-              <td>No <code>&lt;all_urls&gt;</code> required</td>
+              <td>No <code>&lt;all_urls&gt;</code> required (<code>activeTab</code> only)</td>
               <td>Often requires broad host access</td>
             </tr>
             <tr>
               <td>Paused video &amp; region capture</td>
-              <td>Built-in (<code>Alt+Shift+X</code>)</td>
+              <td>Built-in video OCR + marquee (<code>Alt+Shift+X</code>)</td>
               <td>Varies / often screenshot-only</td>
             </tr>
             <tr>
@@ -346,16 +585,21 @@
               <td>Often isolated in modal or iframe</td>
             </tr>
             <tr>
-              <td>Bundled offline scripts</td>
-              <td>EN, ZH (Hans/Hant), JA + 7 optional packs</td>
+              <td>Offline script coverage</td>
+              <td>4 bundled scripts (EN, ZH-Hans/Hant, JA) + 7 optional packs</td>
               <td>Requires internet connection</td>
+            </tr>
+            <tr>
+              <td>Accounts &amp; API keys</td>
+              <td>None required (free &amp; local)</td>
+              <td>Often rate-limited or paid</td>
             </tr>
           </tbody>
         </table>
       </section>
 
-      <section>
-        <h2>Works Seamlessly With TransMatrix</h2>
+      <section aria-labelledby="companion">
+        <h2 id="companion">Works Seamlessly With TransMatrix</h2>
         <p>
           Pair GrainRead with
           <a href="https://cool-aid.github.io/TransMatrixV2/">TransMatrix</a>
@@ -367,37 +611,70 @@
         </p>
       </section>
 
-      <section>
-        <h2>FAQ</h2>
-        <details>
-          <summary>Does GrainRead upload images or text to any server?</summary>
-          <p>
-            No. All OCR runs locally on your device inside the extension's offscreen document using
-            bundled PP-OCRv5 models. There are no analytics, telemetry, or cloud uploads.
-          </p>
-        </details>
-        <details>
-          <summary>Which languages are supported offline?</summary>
-          <p>
-            English/Latin, Simplified Chinese, Traditional Chinese, and Japanese are bundled by
-            default. Optional on-demand packs (cached in IndexedDB) add Korean, European Latin,
-            Cyrillic, Arabic (RTL), Devanagari, Thai, and Greek.
-          </p>
-        </details>
-        <details>
-          <summary>Does GrainRead work on Microsoft Edge and other Chromium browsers?</summary>
-          <p>
-            Yes. You can install directly from the Chrome Web Store on both Google Chrome and
-            Microsoft Edge, or load unpacked builds from GitHub Releases.
-          </p>
-        </details>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>Does GrainRead upload images or text to any server?</h3>
+            <p>
+              No. GrainRead runs 100% locally on your device inside an isolated Manifest V3
+              offscreen document using bundled PP-OCRv5 models and ONNX Runtime Web (WebGPU with
+              automatic WASM fallback). There is no cloud upload, analytics, or tracking.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h3>Can GrainRead extract text from paused videos and screen regions?</h3>
+            <p>
+              Yes. Right-click any image or paused HTML5 video and choose
+              <strong>Select Text with GrainRead</strong>, or press <code>Alt+Shift+X</code>
+              (<code>Option+Shift+X</code> on macOS) or click <strong>Capture Region</strong> in
+              the popup to drag a marquee over any visible screen region.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h3>Which languages does GrainRead support offline?</h3>
+            <p>
+              English/Latin, Simplified Chinese, Traditional Chinese, and Japanese are bundled
+              offline by default. Seven optional on-demand packs (cached offline in IndexedDB) add
+              Korean, European Latin, Cyrillic, Arabic (RTL), Devanagari, Thai, and Greek.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h3>Does GrainRead work with translation extensions like TransMatrix?</h3>
+            <p>
+              Yes. Because GrainRead renders its transparent selectable text layer directly in the
+              webpage's light DOM rather than inside a closed Shadow Root, you can drag-select
+              recognized text and translate it immediately with
+              <a href="https://cool-aid.github.io/TransMatrixV2/">TransMatrix</a> or any
+              selection-based extension.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h3>What permissions does GrainRead request?</h3>
+            <p>
+              GrainRead requests only <code>activeTab</code>, <code>contextMenus</code>,
+              <code>offscreen</code>, <code>scripting</code>, and <code>storage</code>. It does not
+              request broad <code>&lt;all_urls&gt;</code> host permissions and only accesses a tab
+              when you explicitly invoke it.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h3>Does GrainRead work on Microsoft Edge and other Chromium browsers?</h3>
+            <p>
+              Yes. You can install GrainRead directly from the Chrome Web Store on Google Chrome,
+              Microsoft Edge, Brave, and other Chromium desktop browsers, or load unpacked builds
+              from <a href="https://github.com/cool-aid/GrainRead/releases">GitHub Releases</a>.
+            </p>
+          </article>
+        </div>
       </section>
 
       <footer>
-        <span>GrainRead &middot; PolyForm Noncommercial License 1.0.0</span>
+        <span>GrainRead v0.1.4 &middot; PolyForm Noncommercial License 1.0.0</span>
         <span>
           <a href="https://cool-aid.github.io/GrainRead/privacy.html">Privacy Policy</a> &middot;
           <a href="https://cool-aid.github.io/GrainRead/llms.txt">llms.txt</a> &middot;
+          <a href="https://cool-aid.github.io/GrainRead/llms-full.txt">llms-full.txt</a> &middot;
           <a href="https://github.com/cool-aid/GrainRead/releases">Releases</a>
         </span>
       </footer>
