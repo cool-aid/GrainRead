@@ -3,7 +3,7 @@
 > GrainRead is a free, 100% offline, privacy-first Chrome Manifest V3 extension that adds an on-demand Live Text overlay to webpage images, paused HTML5 video frames, and screen regions using on-device PP-OCRv5 OCR via ONNX Runtime Web (WebGPU with automatic WASM fallback).
 
 - **Last updated:** 2026-12-31
-- **Current version:** 0.1.4
+- **Current version:** 0.1.5
 - **Canonical URL:** https://cool-aid.github.io/GrainRead/
 - **Chrome Web Store:** https://chromewebstore.google.com/detail/grainread/eainlaeccbdcdpnblbopmchflbmpmejh
 - **GitHub Repository:** https://github.com/cool-aid/GrainRead
